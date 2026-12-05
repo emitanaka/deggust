@@ -219,6 +219,7 @@ add_text <- function(plot, text, label) {
 add_unit_fills <- function(plot, flist, flvls, shapes, images, control) {
   if(length(flist$fill)) {
     nfill <- length(flist$fill)
+    aesthetics <- ifelse(is.na(images), "fill", "colour")
     plot <- add_unit(plot, flist$fill[1], shapes[1], images[1], height = 1, width = 1, size = 0.1)
 
     nfill_max <- rep(control$nfill_max, length.out = nfill)
@@ -268,7 +269,8 @@ add_unit_fills <- function(plot, flist, flvls, shapes, images, control) {
 
     plot <- plot + scale_fill_manual(limits = fill_lvls[[1]],
                                      values = chosen_fills[[1]],
-                                     na.value = other_color)
+                                     na.value = other_color,
+                                     aesthetics = aesthetics[[1]])
 
     if(nfill == 1) {
       plot <- plot + geom_text(aes(label = abbreviate(.data[[flist$fill]], minlength = 1)),
@@ -277,20 +279,22 @@ add_unit_fills <- function(plot, flist, flvls, shapes, images, control) {
     }
 
     if(nfill > 1) {
-      plot <- another_fill_scale(plot, 2, flist$fill[2], shape = shapes[2], image = images[2],
+      plot <- another_fill_scale(plot, aesthetics[[2]], flist$fill[2], shape = shapes[2], image = images[2],
                                  height = ifelse(nfill > 2, 0.66, 0.5),
                                  width = ifelse(nfill > 2, 0.66, 0.5),
                                  size = ifelse(nfill > 2, 0.066, 0.05))
       plot <- plot + scale_fill_manual(limits = fill_lvls[[2]],
                                        values = chosen_fills[[2]],
-                                       na.value = other_color)
+                                       na.value = other_color,
+                                       aesthetics = aesthetics[[2]])
 
       if(nfill > 2) {
-        plot <- another_fill_scale(plot, 3, flist$fill[3], shape = shapes[3], image = images[3],
+        plot <- another_fill_scale(plot, aesthetics[[3]], flist$fill[3], shape = shapes[3], image = images[3],
                                    height = 0.33, width = 0.33, size = 0.033)
         plot <- plot + scale_fill_manual(limits = fill_lvls[[3]],
                                          values = chosen_fills[[3]],
-                                         na.value = other_color)
+                                         na.value = other_color,
+                                         aesthetics = aesthetics[[3]])
 
       }
     }

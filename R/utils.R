@@ -29,8 +29,8 @@ coord_snake <- function(n, aspect_ratio, swap = TRUE) {
        y = as.vector(col(M))[1:n])
 }
 
-another_fill_scale <- function(plot, i, flist, shape = NULL, image = NULL, height = NA, width = NA, size = NA) {
-  plot <- plot + ggnewscale::new_scale_fill()
+another_fill_scale <- function(plot, aesthetic, flist, shape = NULL, image = NULL, height = NA, width = NA, size = NA) {
+  plot <- plot + ggnewscale::new_scale(aesthetic)
   plot <- add_unit(plot, flist, shape, image, height = height, width = width, size = size)
   plot
 }
